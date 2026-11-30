@@ -1,2 +1,0 @@
--MM
-mandel.c

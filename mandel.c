@@ -1,11 +1,11 @@
-/// 
-//  mandel.c
-//  Based on example code found here:
-//  https://users.cs.fiu.edu/~cpoellab/teaching/cop4610_fall22/project3.html
-//
-//  Converted to use jpg instead of BMP and other minor changes
-//  
-///
+/*
+    Lab: Lab 12 Multi-threading
+    Author: Joseph Leptich
+    Date: 11/24/2026
+    Description:
+    Generates frames with a user entered thread and process count. 
+	*/
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <unistd.h>
@@ -27,7 +27,7 @@ typedef struct{
      int max;
      int width;
      int height;
-	 int previous_width;
+	 int previous_height;
 }compute;
 
 int main( int argc, char *argv[] )
@@ -106,26 +106,26 @@ int main( int argc, char *argv[] )
     argument.ymin = ycenter-yscale/2;
     argument.ymax = ycenter+yscale/2;
     argument.max = max;
-    argument.width = 0;
-    argument.height = 1000;
+    argument.width = 1000;
+    argument.height = 0;
 
 	//holds the pthread addresses and arguments for each thread
     pthread_t address[thread];
 	compute arguments[thread];
     
-	int width = img->width / thread;
+	int height = img->height / thread;
 
 	//logic that creates the different threads
-	int previous_width = 0;
+	int previous_height = 0;
     for(int i = 1; i <=thread; i++){
 		arguments[i-1] = argument;
 		
-        int get_width = width*i;
+        int get_height = height*i;
         if(i == thread){
-            get_width = 1000;
+            get_height = 1000;
         }
-        arguments[i-1].width = get_width;
-		arguments[i-1].previous_width = previous_width;
+        arguments[i-1].width = get_height;
+		arguments[i-1].previous_height = previous_height;
 		
 
        int check = pthread_create(&address[i-1],NULL,compute_image, &arguments[i-1]);
@@ -133,7 +133,7 @@ int main( int argc, char *argv[] )
 		perror("Thread creation\n");
 		exit(1);
 	   }
-	   previous_width = get_width;
+	   previous_height = get_height;
     }
 	for(int i = 0; i < thread; i++){
     	pthread_join(address[i], NULL);
@@ -201,9 +201,9 @@ void *compute_image(void *arg)
 	// For every pixel in the image...
 
 	//iterates over columns 
-	for(j=0;j<height;j++) {
+	for(j=argument->previous_height;j<height;j++) {
 
-		for(i=argument->previous_width;i<width;i++) {
+		for(i=0;i<width;i++) {
 
 			// Determine the point in x,y space for that pixel.
 			double x = xmin + i*(xmax-xmin)/1000;

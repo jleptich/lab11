@@ -21,11 +21,11 @@ In order to incorporate threads into processing a mandela image, I created a thr
 
 ![2 process Graph](2_process.png)
 
-![5 process Graph](5_processes.png)
+![5 process Graph](5_process.png)
 
-![10 process graph](10_processes.png)
+![10 process graph](10_process.png)
 
-![20 process graph](20_processes.png)
+![20 process graph](20_process.png)
 
 ## Findings analysis
 From the runtimes found, the larger the process and thread count got the slower the actual computation became. This is best explained by the laptop I was testing on only had 13 cores. This causes the OS to fight and wait for different threads to become free in order to run each process and thread. Thats why when a combination of thread and processes that add up to 13 work best for finding the optimal runtime, which in my findings was 5 proccesses and 10 threads.
